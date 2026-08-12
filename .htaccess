@@ -1,0 +1,24 @@
+# IncomePilo.one - Security (.htaccess, Apache 2.4)
+# NOTE: <Directory>/<DirectoryMatch> are NOT allowed in .htaccess.
+# Use <Files>/<FilesMatch> + RewriteRule instead.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+</IfModule>
+
+# Block direct access to PHP files inside core/ and config/
+<IfModule mod_rewrite.c>
+    RewriteRule ^(core|config|includes)/ - [F,L]
+</IfModule>
+
+# Block raw SQL and log files
+<FilesMatch "\.(sql|log)$">
+    Require all denied
+</FilesMatch>
+
+# Block PHP execution inside uploads
+<IfModule mod_rewrite.c>
+    RewriteRule ^uploads/.*\.php$ - [F,L]
+</IfModule>
+
+ServerSignature Off
